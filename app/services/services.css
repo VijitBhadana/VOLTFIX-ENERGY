@@ -1,0 +1,24 @@
+/* /services: the search box in the page header and the sticky row of category chips. */
+/* 76px of the top padding is the fixed site header */
+.svc-top-band{padding:98px 0 20px}
+.svc-head{display:grid;gap:16px}
+@media(min-width:900px){.svc-head{grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:32px;align-items:center}}
+.svc-search{max-width:none;padding:7px 8px 7px 18px;border-radius:16px}
+.svc-search-field{position:relative;flex:1;min-width:0;display:flex}
+.svc-search input{width:100%;font-size:16px;-webkit-appearance:none;appearance:none}.svc-search input::-webkit-search-cancel-button{display:none}
+.svc-hint{position:absolute;inset:0;display:flex;align-items:center;gap:.32em;overflow:hidden;white-space:nowrap;pointer-events:none;color:#8b9691;font-size:16px}
+.svc-hint span{color:#c3ccc7;animation:hint-in .45s cubic-bezier(.22,1,.36,1)}
+@keyframes hint-in{from{transform:translateY(90%);opacity:0}}
+
+.rail{display:flex;align-items:center;gap:12px}
+.rail-arrow{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:#e3e9e6;transition:border-color .2s,background-color .2s,opacity .2s}
+.rail-arrow:hover:not(:disabled){border-color:var(--volt);background:#18201c}.rail-arrow:disabled{opacity:.35;cursor:default}
+/* 4px of padding leaves room for the lift and the focus ring inside the scroll box */
+.rail-track{position:relative;flex:1;min-width:0;display:flex;gap:10px;padding:4px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.rail-track::-webkit-scrollbar{display:none}.rail-track[data-left]{--l:36px}.rail-track[data-right]{--r:36px}
+.rail-chip{flex:none;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 17px;border-radius:15px;border:1px solid var(--line-2);background:var(--surface);color:#b9c3be;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .2s,border-color .2s,background-color .2s,color .2s}
+.rail-chip:hover{transform:translateY(-2px);border-color:var(--volt);background:#13241b;color:#fff}
+.rail-chip:focus-visible{outline-offset:1px}
+.rail-icon{display:inline-flex}
+.rail-chip[aria-current]{background:var(--mint);border-color:var(--mint);color:#07130c;font-weight:600}.rail-chip[aria-current] .rail-icon{color:inherit!important}
+@media(max-width:639.98px){.rail{gap:8px}.rail-arrow{width:38px}.rail-chip{padding:0 14px;font-size:14.5px}}

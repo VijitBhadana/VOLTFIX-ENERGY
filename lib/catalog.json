@@ -1,0 +1,318 @@
+{
+  "categories": [
+    {
+      "slug": "home-cleaning",
+      "name": "Home Cleaning",
+      "icon": "BrushCleaning",
+      "image": "/img/services/home-cleaning",
+      "imageFocus": "50% 50%",
+      "featured": true,
+      "blurb": "Professional deep cleaning, dusting, vacuuming, and sanitizing for every room.",
+      "tags": ["Kitchen", "Bathroom"],
+      "services": [
+        "Full home deep cleaning",
+        "Bathroom deep cleaning",
+        "Kitchen deep cleaning",
+        "Sofa & upholstery cleaning",
+        "Carpet cleaning",
+        "Mattress cleaning",
+        "Water tank cleaning",
+        "Home sanitisation",
+        "Move-in / move-out cleaning"
+      ]
+    },
+    {
+      "slug": "plumbing",
+      "name": "Plumbing",
+      "icon": "ShowerHead",
+      "image": "/img/services/plumbing",
+      "imageFocus": "25% 50%",
+      "featured": true,
+      "blurb": "Leak repairs, pipe installation, drain cleaning, and emergency plumbing.",
+      "tags": ["Leakage", "Drains"],
+      "services": [
+        "Tap & mixer repair",
+        "Leakage repair",
+        "Drain & blockage cleaning",
+        "Toilet & flush repair",
+        "Wash basin & sink installation",
+        "Pipe installation & repair",
+        "Bathroom fittings installation",
+        "Water motor & pump installation",
+        "Emergency plumbing"
+      ]
+    },
+    {
+      "slug": "electrical",
+      "name": "Electrical Repair",
+      "icon": "PlugZap",
+      "image": "/img/services/electrical",
+      "imageFocus": "40% 50%",
+      "featured": true,
+      "blurb": "Fixing faulty wiring, outlet installations, breaker panels, and electrical diagnostics.",
+      "tags": ["Wiring", "Fans"],
+      "services": [
+        "Electrical repair",
+        "Fan installation & repair",
+        "Switch & socket repair",
+        "Light & fixture installation",
+        "Wiring & rewiring",
+        "MCB & distribution board repair",
+        "Doorbell installation",
+        "Residential electrical",
+        "Commercial electrical",
+        "Industrial electrical",
+        "Electrical safety audit",
+        "Load calculation",
+        "Earthing systems",
+        "EV charger installation",
+        "Emergency service"
+      ]
+    },
+    {
+      "slug": "ac-service",
+      "name": "AC Service",
+      "icon": "AirVent",
+      "image": "/img/services/ac-service",
+      "imageFocus": "100% 50%",
+      "featured": true,
+      "blurb": "Air conditioner repair, routine maintenance, filter cleaning, and system tuning.",
+      "tags": ["Repair", "Gas refill"],
+      "services": [
+        "AC service & cleaning",
+        "AC foam-jet deep cleaning",
+        "AC repair",
+        "AC gas refill",
+        "AC installation",
+        "AC uninstallation"
+      ]
+    },
+    {
+      "slug": "appliance-repair",
+      "name": "Appliance Repair",
+      "icon": "WashingMachine",
+      "image": "/img/services/appliance-repair",
+      "imageFocus": "50% 50%",
+      "featured": true,
+      "blurb": "Repairs for refrigerators, washers, dryers, ovens, and household appliances.",
+      "tags": ["Fridge", "Washing machine"],
+      "services": [
+        "Washing machine repair",
+        "Refrigerator repair",
+        "Microwave & oven repair",
+        "Geyser & water heater repair",
+        "Water purifier (RO) service",
+        "Chimney & hob repair",
+        "Television repair",
+        "Air cooler repair",
+        "Inverter & UPS repair"
+      ]
+    },
+    {
+      "slug": "painting",
+      "name": "Painting",
+      "icon": "PaintRoller",
+      "image": "/img/services/painting",
+      "imageFocus": "25% 50%",
+      "featured": true,
+      "blurb": "Full interior and exterior painting, drywall prep, trim, and wall touch-ups.",
+      "tags": ["Interior", "Exterior"],
+      "services": [
+        "Full home painting",
+        "Room & wall painting",
+        "Exterior painting",
+        "Texture & stencil painting",
+        "Waterproofing",
+        "Wood polishing",
+        "Wallpaper installation"
+      ]
+    },
+    {
+      "slug": "solar",
+      "name": "Solar & Energy",
+      "icon": "SolarPanel",
+      "image": "/img/services/solar",
+      "imageFocus": "10% 50%",
+      "featured": true,
+      "blurb": "Rooftop solar installs, panel cleaning, yearly upkeep, and home batteries.",
+      "tags": ["Installation", "Panel cleaning"],
+      "services": [
+        "Solar installation",
+        "Solar AMC",
+        "Panel cleaning",
+        "Solar water heater installation",
+        "Home inverter & battery setup"
+      ]
+    },
+    {
+      "slug": "carpentry",
+      "name": "Carpentry",
+      "icon": "Hammer",
+      "image": "/img/services/carpentry",
+      "imageFocus": "95% 50%",
+      "featured": true,
+      "blurb": "Furniture repair and assembly, doors and locks, fittings, and wall mounting.",
+      "tags": ["Furniture", "Doors & locks"],
+      "services": [
+        "Furniture repair",
+        "Furniture assembly",
+        "Door & lock repair",
+        "Bed & wardrobe repair",
+        "Curtain rod & blinds installation",
+        "Modular kitchen repair",
+        "TV wall mounting",
+        "Drilling & hanging"
+      ]
+    },
+    {
+      "slug": "pest-control",
+      "name": "Pest Control",
+      "icon": "Bug",
+      "image": "/img/services/pest-control",
+      "imageFocus": "90% 50%",
+      "featured": true,
+      "blurb": "Treatments for cockroaches, termites, bed bugs, mosquitoes, and rodents.",
+      "tags": ["Termites", "Cockroaches"],
+      "services": [
+        "General pest control",
+        "Cockroach control",
+        "Termite control",
+        "Bed bug control",
+        "Mosquito control",
+        "Rodent control"
+      ]
+    },
+    {
+      "slug": "smart-home",
+      "name": "Smart Home & Security",
+      "icon": "Cctv",
+      "image": null,
+      "featured": false,
+      "blurb": "CCTV, video door phones, smart locks, Wi-Fi, and home automation, set up for you.",
+      "services": [
+        "CCTV installation",
+        "Video door phone installation",
+        "Smart lock installation",
+        "Wi-Fi & network setup",
+        "Home automation setup"
+      ]
+    },
+    {
+      "slug": "renovation",
+      "name": "Home Renovation",
+      "icon": "BrickWall",
+      "image": null,
+      "featured": false,
+      "blurb": "Tiling, false ceilings, masonry, kitchens, and bathroom makeovers.",
+      "services": [
+        "Tiling & flooring",
+        "False ceiling installation",
+        "Masonry & civil work",
+        "Modular kitchen installation",
+        "Bathroom renovation"
+      ]
+    },
+    {
+      "slug": "salon-women",
+      "name": "Salon for Women",
+      "icon": "Sparkles",
+      "image": null,
+      "featured": false,
+      "blurb": "Waxing, facials, manicure, pedicure, threading, hair, and make-up at home.",
+      "services": [
+        "Waxing",
+        "Facial & cleanup",
+        "Manicure & pedicure",
+        "Threading",
+        "Women's haircut & styling",
+        "Hair colour",
+        "Bridal & party make-up"
+      ]
+    },
+    {
+      "slug": "salon-men",
+      "name": "Salon for Men",
+      "icon": "Scissors",
+      "image": null,
+      "featured": false,
+      "blurb": "Haircuts, beard grooming, facials, and head massages at home.",
+      "services": [
+        "Men's haircut",
+        "Beard trim & shave",
+        "Men's facial & cleanup",
+        "Hair colour for men",
+        "Head massage"
+      ]
+    },
+    {
+      "slug": "spa-massage",
+      "name": "Spa & Massage",
+      "icon": "Flower2",
+      "image": null,
+      "featured": false,
+      "blurb": "Full-body, deep-tissue, foot, and head-and-shoulder massages at home.",
+      "services": [
+        "Full body massage",
+        "Deep tissue massage",
+        "Foot reflexology",
+        "Head & shoulder massage"
+      ]
+    },
+    {
+      "slug": "car-care",
+      "name": "Car Care at Home",
+      "icon": "Car",
+      "image": null,
+      "featured": false,
+      "blurb": "Doorstep car wash, interior cleaning, battery replacement, and bike service.",
+      "services": [
+        "Car wash at home",
+        "Car interior deep cleaning",
+        "Car battery replacement",
+        "Bike service at home"
+      ]
+    },
+    {
+      "slug": "packers-movers",
+      "name": "Packers & Movers",
+      "icon": "Truck",
+      "image": null,
+      "featured": false,
+      "blurb": "Packing and shifting for homes and offices, in your city or to another one.",
+      "services": [
+        "Local home shifting",
+        "Intercity home shifting",
+        "Office shifting",
+        "Vehicle transport"
+      ]
+    },
+    {
+      "slug": "laundry",
+      "name": "Laundry & Dry Cleaning",
+      "icon": "Shirt",
+      "image": null,
+      "featured": false,
+      "blurb": "Doorstep pickup and delivery for laundry, dry cleaning, ironing, and shoes.",
+      "services": [
+        "Wash & fold",
+        "Dry cleaning",
+        "Steam ironing",
+        "Shoe cleaning"
+      ]
+    },
+    {
+      "slug": "gardening",
+      "name": "Gardening",
+      "icon": "Sprout",
+      "image": null,
+      "featured": false,
+      "blurb": "Garden upkeep, lawn mowing, plant care, and balcony or terrace gardens.",
+      "services": [
+        "Garden maintenance",
+        "Lawn mowing",
+        "Plant care & potting",
+        "Balcony & terrace garden setup"
+      ]
+    }
+  ]
+}

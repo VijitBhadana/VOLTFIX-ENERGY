@@ -1,0 +1,15 @@
+# dependencies and build output
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+.vercel
+
+# secrets: copy .env.example to .env.local and fill it in
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
