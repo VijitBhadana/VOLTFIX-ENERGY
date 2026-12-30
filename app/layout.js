@@ -1,20 +1,21 @@
 import './globals.css';
 import Link from 'next/link';
-import localFont from 'next/font/local';
 import Navbar from '@/components/site/Navbar';
 import Analytics from '@/components/site/Analytics';
 import Reveal from '@/components/site/Reveal';
 import LoginGate from '@/components/auth/LoginGate';
 import Logo from '@/components/site/Logo';
 import { categories, SOLAR_SLUG } from '@/lib/catalog';
-import { SITE_URL, SITE_NAME, SITE_DESC, CONTACT_EMAIL, CONTACT_PHONE } from '@/lib/site';
+import { SITE_URL, SITE_NAME, SITE_DESC, CONTACT_EMAIL, CONTACT_PHONE, SESSION_HINT } from '@/lib/site';
 
-// Inter (variable, latin), as in the design. Self-hosted (app/fonts): no build-time dependency on
-// fonts.googleapis.com, no third-party request at runtime, and `display: swap` avoids invisible text.
-const sans = localFont({
-  src: [{ path: './fonts/inter-latin-wght-normal.woff2', weight: '100 900', style: 'normal' }],
-  variable: '--font-sans', display: 'swap', fallback: ['system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
-});
+// Inter (variable, latin), as in the design, is declared in globals.css and self-hosted. It is preloaded here by
+// hand: next/font does not add its preload when the site is built on Windows, so the text would be laid out twice.
+const FONT = '/fonts/inter-latin-var.woff2';
+
+// Runs before the first paint. Has this browser been signed in (lib/auth.js)? Then the header keeps the badge's place
+// instead of showing Log In / Sign Up until the session has been checked. Does the address name a section? Then every
+// block is laid out from the start (.later in globals.css), so that the browser finds the right place for it.
+const EARLY = `(function(d){if(location.hash)d.setAttribute('data-settled','');try{if(localStorage.getItem('${SESSION_HINT}'))d.setAttribute('data-member','')}catch(e){}})(document.documentElement)`;
 
 const TITLE = 'VoltFix Energy | Home services at your doorstep';
 export const metadata = {
@@ -45,25 +46,28 @@ const footerCols = [
 ];
 
 export default function RootLayout({ children }) {
-  return (<html lang="en" className={sans.variable}><body>
+  return (<html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head>
+    <link rel="preload" href={FONT} as="font" type="font/woff2" crossOrigin="anonymous" />
+  </head><body>
+    <script dangerouslySetInnerHTML={{ __html: EARLY }} />
     <a href="#main" className="skip-link">Skip to content</a>
     <Navbar />{children}
-    <footer id="contact" className="site-footer mt-8 border-t border-[#1b2420] pb-5 pt-9">
+    <footer id="contact" className="site-footer later mt-8 border-t border-[#1b2420] pb-5 pt-9 [--h:853px] md:[--h:511px] xl:[--h:297px]">
       <span className="footer-mark" aria-hidden="true">VOLTFIX</span>
-      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 lg:grid-cols-[1.35fr_1.45fr_.85fr_1.45fr] lg:gap-x-10">
-        <div className="col-span-2 md:col-span-4 lg:col-span-1">
-          <Link href="/" aria-label="VoltFix Energy home" className="inline-block"><Logo /></Link>
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4 md:gap-y-7 xl:grid-cols-[1.35fr_1.45fr_.85fr_1.45fr] xl:gap-x-10">
+        <div className="col-span-2 md:col-span-4 xl:col-span-1">
+          <Link href="/" aria-label="VoltFix Energy home" className="-my-2 inline-block py-2"><Logo /></Link>
           <p className="mt-3 max-w-[320px] text-[14.5px] leading-relaxed text-tx2">Vetted professionals for every home service, booked in a minute and delivered at your doorstep.</p>
-          <div className="mt-3 flex flex-col gap-1 text-[14.5px]">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#d4dbd7] hover:text-white">{CONTACT_EMAIL}</a>
-            {CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`} className="text-[#d4dbd7] hover:text-white">{CONTACT_PHONE}</a>}
+          <div className="mt-1 flex flex-col items-start text-[14.5px] md:mt-3 md:gap-1">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="foot-link text-[#d4dbd7]">{CONTACT_EMAIL}</a>
+            {CONTACT_PHONE && <a href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`} className="foot-link text-[#d4dbd7]">{CONTACT_PHONE}</a>}
           </div>
         </div>
         {footerCols.map(([title, links]) => (
-          <nav key={title} aria-label={`Footer: ${title}`} className={links.length > 6 ? 'col-span-2 lg:col-span-1' : undefined}>
+          <nav key={title} aria-label={`Footer: ${title}`} className={links.length > 6 ? 'col-span-2 xl:col-span-1' : undefined}>
             <h2 className="text-[15px] font-semibold text-white">{title}</h2>
-            <ul className={`mt-3 grid gap-x-6 gap-y-2 text-[14.5px] text-tx2 ${links.length > 6 ? 'grid-cols-2' : links.length > 4 ? 'lg:grid-cols-[1.35fr_1fr]' : ''}`}>
-              {links.map(([l, h]) => <li key={l}><Link href={h} className="hover:text-white">{l}</Link></li>)}
+            <ul className={`foot-links text-[14.5px] text-tx2 ${links.length > 6 ? 'grid-cols-2' : links.length > 4 ? 'xl:grid-cols-[1.35fr_1fr]' : ''}`}>
+              {links.map(([l, h]) => <li key={l}><Link href={h} className="foot-link">{l}</Link></li>)}
             </ul>
           </nav>
         ))}

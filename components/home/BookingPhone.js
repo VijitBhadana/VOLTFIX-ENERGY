@@ -102,9 +102,9 @@ export default function BookingPhone() {
   }, [running, step]);
 
   const Screen = SCREENS[step];
-  return (
-    <div ref={ref} className="bp-slot" data-reveal="late">
-      <div className={`bp-stage ${running ? '' : 'bp-paused'}`} aria-hidden="true">
+  // its frame (.bp-slot) is in PhoneDemo.js
+  return (<>
+      <div ref={ref} className="bp-stage" aria-hidden="true">
         <div className="bp-phone">
           <div className="bp-screen">
             <div className="bp-status"><span>9:41</span><span><Signal size={13} strokeWidth={3} /><Wifi size={13} strokeWidth={2.6} /><BatteryMedium size={17} /></span></div>
@@ -121,6 +121,5 @@ export default function BookingPhone() {
         {STEPS.map((s, i) => <button key={s.name} type="button" aria-label={`Step ${i + 1}: ${s.label}`} aria-pressed={i === step} onClick={() => { setStep(i); setPlaying(false); }}>{s.name}</button>)}
         <button type="button" className="bp-play" aria-label={playing ? 'Pause the demo' : 'Play the demo'} onClick={() => setPlaying((p) => !p)}>{playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}</button>
       </div>
-    </div>
-  );
+  </>);
 }

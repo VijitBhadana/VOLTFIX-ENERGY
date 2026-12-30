@@ -1,11 +1,14 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { ArrowRight } from 'lucide-react';
 import CategoryIcon from '@/components/services/CategoryIcon';
 import ServicePhoto from '@/components/services/ServicePhoto';
-import { categories, SOLAR_SLUG, solarTools } from '@/lib/catalog';
+import { categories, services, SOLAR_SLUG, solarTools } from '@/lib/catalog';
+import { cities } from '@/lib/data';
+import { whenIdle } from '@/lib/idle';
 import { track } from '@/lib/analytics';
 import CategoryRail from './CategoryRail';
 import ServiceSearch from './ServiceSearch';
@@ -13,9 +16,19 @@ import './services.css';
 
 const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-// Every category with its services, a search box beside the page heading (children) that narrows them
-// down, and a sticky row of category chips. Rendered on the server too, so every service name is in the page's HTML.
-export default function ServiceExplorer({ city = '', children }) {
+// ?city=… from the hero's location search; only a city we serve counts. A component of its own, because on a static
+// page whatever reads the address is left out of the ready-made HTML.
+function CityFromAddress({ onCity }) {
+  const asked = useSearchParams().get('city');
+  useLayoutEffect(() => { onCity(cities.includes(asked) ? asked : ''); }, [asked, onCity]);
+  return null;
+}
+
+// Every category with its services, a search box beside the page heading that narrows them down, and a
+// sticky row of category chips. Rendered on the server too, so every service name is in the page's HTML.
+export default function ServiceExplorer() {
+  const router = useRouter();
+  const [city, setCity] = useState('');
   const [query, setQuery] = useState('');
   const q = norm(query);
   const sent = useRef('');
@@ -39,6 +52,16 @@ export default function ServiceExplorer({ city = '', children }) {
 
   const book = (params) => `/book?${new URLSearchParams({ ...params, ...(city ? { city } : {}) })}`;
 
+  // The 116 service rows are plain links with one click handler between them: 116 <Link>s would each
+  // watch the screen and take their share of the start-up time. The booking page is fetched ahead once.
+  useEffect(() => whenIdle(() => router.prefetch('/book')), [router]);
+  const follow = (e) => {
+    const a = e.target.closest('a.svc-row');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    router.push(a.getAttribute('href'));
+  };
+
   // A chip whose section the search has filtered out: clear the search first, then go there.
   const pick = (e, slug) => {
     if (!q) return;
@@ -48,19 +71,22 @@ export default function ServiceExplorer({ city = '', children }) {
   };
 
   return (<>
+    <Suspense fallback={null}><CityFromAddress onCity={setCity} /></Suspense>
     <section className="svc-top-band">
       <div className="wrap svc-head">
-        <div>{children}</div>
+        <div>
+          <span className="eyebrow !mb-2.5">Our Services</span>
+          <h1 className="text-[clamp(28px,3.4vw,40px)]">{city ? <>Home services in <span className="accent">{city}</span></> : <>All services, <span className="accent">one place</span>.</>}</h1>
+          <p className="lead mt-2 !max-w-none text-[15.5px]">{services.length} doorstep services in {categories.length} categories. Pick one, choose a date, and a vetted professional comes to you.{city && ` Your city is filled in when you book.`}</p>
+        </div>
         <ServiceSearch value={query} onChange={setQuery} />
       </div>
     </section>
-    <div className="sticky top-[76px] z-20 border-y border-[#1b2420] bg-[rgba(6,10,9,.9)] backdrop-blur-md">
-      <div className="wrap py-2"><CategoryRail onPick={pick} /></div>
-    </div>
+    <div className="rail-bar"><div className="wrap"><CategoryRail onPick={pick} /></div></div>
 
-    <section id="all" className="scroll-mt-[144px] !pt-8">
+    <section id="all" className="svc-list">
       <div className="wrap">
-        <p role="status" className="mb-6 text-[14px] text-tx2">{q ? (count ? `${count} service${count === 1 ? '' : 's'} match “${query.trim()}”.` : '') : `${count} services in ${categories.length} categories.`}</p>
+        <p role="status" className="mb-4 text-[14px] text-tx2 sm:mb-6">{q ? (count ? `${count} service${count === 1 ? '' : 's'} match “${query.trim()}”.` : '') : `${count} services in ${categories.length} categories.`}</p>
         {q && !count && (
           <div className="feature text-center">
             <h2 className="text-[20px]">Nothing matches “{query.trim()}”</h2>
@@ -68,34 +94,26 @@ export default function ServiceExplorer({ city = '', children }) {
             <Link href={book({})} className="btn mt-5">Describe your job</Link>
           </div>
         )}
-        <div className="flex flex-col gap-6">
-          {shown.map(({ c, list }) => (
-            <section key={c.slug} id={c.slug} aria-labelledby={`h-${c.slug}`} className="scroll-mt-[160px] rounded-2xl border border-line bg-[var(--surface)] p-5 sm:p-6">
-              <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_1fr]">
-                <div className="flex gap-4">
-                  <span className="svc-media !w-[84px] shrink-0 self-start">
-                    {c.image ? <ServicePhoto category={c} sizes="160px" /> : <span className="svc-art"><CategoryIcon name={c.icon} size={32} strokeWidth={1.3} /></span>}
-                  </span>
-                  <div className="min-w-0">
-                    <CategoryIcon name={c.icon} size={24} className="text-volt" />
-                    <h2 id={`h-${c.slug}`} className="mt-2 text-[21px] font-semibold">{c.name}</h2>
-                    <p className="mt-1 text-[14.5px] leading-relaxed text-tx2">{c.blurb}</p>
-                    <Link href={book({ category: c.slug })} data-track="cta_click" data-track-label={`category_${c.slug}`} data-track-where="services" className="link-arrow mt-3">Book {c.name} <ArrowRight size={16} aria-hidden="true" /></Link>
-                    {c.slug === SOLAR_SLUG && (
-                      <div className="mt-3 flex flex-wrap gap-2">{solarTools.map((t) => <Link key={t.href} href={t.href} className="chip !py-1.5 text-[13.5px]">{t.label}</Link>)}</div>
-                    )}
-                  </div>
+        <div className="svc-cats" onClick={follow}>
+          {shown.map(({ c, list }, i) => (
+            <section key={c.slug} id={c.slug} aria-labelledby={`h-${c.slug}`} className={`svc-cat ${i > 1 ? 'later' : ''}`} style={{ '--n': list.length }}>
+              <div className="svc-cat-head">
+                <span className="svc-media">
+                  {c.image ? <ServicePhoto category={c} sizes="160px" /> : <span className="svc-art"><CategoryIcon name={c.icon} size={32} strokeWidth={1.3} /></span>}
+                </span>
+                <div className="min-w-0">
+                  <CategoryIcon name={c.icon} size={24} className="mb-2 text-volt max-lg:hidden" />
+                  <h2 id={`h-${c.slug}`} className="text-[20px] font-semibold sm:text-[21px]">{c.name}</h2>
+                  <p className="mt-1 text-[14.5px] leading-relaxed text-tx2">{c.blurb}</p>
+                  <Link href={book({ category: c.slug })} prefetch={false} data-track="cta_click" data-track-label={`category_${c.slug}`} data-track-where="services" className="link-arrow mt-0.5 lg:mt-3">Book {c.name} <ArrowRight size={16} className="shrink-0" aria-hidden="true" /></Link>
+                  {c.slug === SOLAR_SLUG && (
+                    <div className="mt-1 flex flex-wrap gap-2 lg:mt-3">{solarTools.map((t) => <Link key={t.href} href={t.href} className="chip !py-1.5 text-[13.5px]">{t.label}</Link>)}</div>
+                  )}
                 </div>
-                <ul className="grid content-start gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                  {list.map((s) => (
-                    <li key={s}>
-                      <Link href={book({ service: s })} data-track="cta_click" data-track-label={`service_${s}`} data-track-where="services" className="svc-row" aria-label={`Book ${s}`}>
-                        <span>{s}</span><ArrowRight size={16} className="shrink-0 text-volt" aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
               </div>
+              <ul className="svc-rows">
+                {list.map((s) => <li key={s}><a href={book({ service: s })} data-track="cta_click" data-track-label={`service_${s}`} data-track-where="services" className="svc-row" aria-label={`Book ${s}`}>{s}</a></li>)}
+              </ul>
             </section>
           ))}
         </div>

@@ -1,6 +1,5 @@
-/* /services: the search box in the page header and the sticky row of category chips. */
-/* 76px of the top padding is the fixed site header */
-.svc-top-band{padding:98px 0 20px}
+/* /services: the search box in the page header, the sticky row of category chips, and the categories. */
+.svc-top-band{padding:calc(var(--nav) + 22px) 0 20px}
 .svc-head{display:grid;gap:16px}
 @media(min-width:900px){.svc-head{grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:32px;align-items:center}}
 .svc-search{max-width:none;padding:7px 8px 7px 18px;border-radius:16px}
@@ -10,15 +9,45 @@
 .svc-hint span{color:#c3ccc7;animation:hint-in .45s cubic-bezier(.22,1,.36,1)}
 @keyframes hint-in{from{transform:translateY(90%);opacity:0}}
 
+/* The row of chips, under the site header: 70px tall. */
+.rail-bar{position:sticky;top:var(--nav);z-index:20;padding:8px 0;border-block:1px solid #1b2420;background:rgba(6,10,9,.97)}
+@media(min-width:1024px) and (hover:hover){.rail-bar{background:rgba(6,10,9,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
 .rail{display:flex;align-items:center;gap:12px}
 .rail-arrow{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:#e3e9e6;transition:border-color .2s,background-color .2s,opacity .2s}
 .rail-arrow:hover:not(:disabled){border-color:var(--volt);background:#18201c}.rail-arrow:disabled{opacity:.35;cursor:default}
 /* 4px of padding leaves room for the lift and the focus ring inside the scroll box */
-.rail-track{position:relative;flex:1;min-width:0;display:flex;gap:10px;padding:4px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.rail-track{position:relative;flex:1;min-width:0;display:flex;gap:10px;padding:4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:none;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
 .rail-track::-webkit-scrollbar{display:none}.rail-track[data-left]{--l:36px}.rail-track[data-right]{--r:36px}
 .rail-chip{flex:none;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 17px;border-radius:15px;border:1px solid var(--line-2);background:var(--surface);color:#b9c3be;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .2s,border-color .2s,background-color .2s,color .2s}
-.rail-chip:hover{transform:translateY(-2px);border-color:var(--volt);background:#13241b;color:#fff}
+@media(hover:hover){.rail-chip:hover{transform:translateY(-2px);border-color:var(--volt);background:#13241b;color:#fff}}
 .rail-chip:focus-visible{outline-offset:1px}
 .rail-icon{display:inline-flex}
 .rail-chip[aria-current]{background:var(--mint);border-color:var(--mint);color:#07130c;font-weight:600}.rail-chip[aria-current] .rail-icon{color:inherit!important}
-@media(max-width:639.98px){.rail{gap:8px}.rail-arrow{width:38px}.rail-chip{padding:0 14px;font-size:14.5px}}
+/* a finger swipes the row: no arrows, and it runs out to the edges of the screen */
+@media(max-width:767.98px){.rail-arrow{display:none}.rail{margin:0 calc(var(--pad)*-1)}.rail-track{gap:8px;padding:4px var(--pad)}.rail-chip{padding:0 14px;font-size:14.5px}}
+
+/* The categories. A jump to one stops below the site header and the chips (CategoryRail.js reads the same margin). */
+.svc-list{padding-top:24px}
+#all,.svc-cat{scroll-margin-top:calc(var(--nav) + 62px + 20px)}
+.svc-cats{display:flex;flex-direction:column;gap:24px}
+.svc-cat{padding:0}
+.svc-cat-head{display:flex;gap:16px}
+.svc-rows{display:grid;align-content:start;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.svc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;min-height:48px;padding:11px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);color:#e3e9e6;font-size:15px;font-weight:500;line-height:1.35;transition:border-color .2s,background-color .2s,color .2s}
+.svc-row:after{content:"";flex:none;width:16px;height:16px;background:var(--volt);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:transform .2s;--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E")}
+@media(hover:hover){.svc-row:hover{border-color:rgba(47,163,92,.55);background:#18201c;color:#fff}.svc-row:hover:after{transform:translateX(3px)}}
+.svc-row:active{border-color:var(--volt);background:#18201c}
+
+/* Phones: no box round a category, a line between them; the services as small tiles, two a row.
+   --h (globals.css, .later) is about the height of the block, --n its number of services. */
+@media(max-width:639.98px){
+  .svc-cats{gap:0}
+  .svc-cat{--h:calc(150px + var(--n)*36px);padding:22px 0;border-top:1px solid var(--line)}.svc-cat:first-child{border-top:0;padding-top:4px}
+  .svc-media{width:72px;max-height:150px;aspect-ratio:72/92}
+  .svc-rows{gap:8px;margin-top:14px}
+  .svc-row{min-height:54px;padding:8px 12px;font-size:14px;color:#dfe6e2}.svc-row:after{display:none}
+}
+@media(min-width:640px){.svc-cat{--h:calc(200px + var(--n)*20px);padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.svc-rows{margin-top:20px}}
+@media(min-width:768px){.svc-rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.svc-cat{--h:max(217px,calc(48px + var(--n)*30px));display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}.svc-rows{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){.svc-cat{--h:max(217px,calc(58px + var(--n)*19px))}.svc-rows{grid-template-columns:repeat(3,minmax(0,1fr))}}

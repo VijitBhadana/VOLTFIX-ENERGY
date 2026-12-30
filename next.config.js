@@ -38,8 +38,9 @@ const nextConfig = {
   poweredByHeader: false,      // don't advertise the framework/version
   reactStrictMode: true,
   compress: true,
-  images: { unoptimized: true }, // only tiny logos are used; avoids running the image optimiser (and its attack surface)
-  experimental: { optimizePackageImports: ['recharts'] },
+  images: { unoptimized: true }, // photos are saved in the sizes needed (public/img); avoids running the image optimiser (and its attack surface)
+  // Browsers ask for this address by themselves when a page has not named its icon yet.
+  async rewrites() { return [{ source: '/favicon.ico', destination: '/icon.png' }]; },
   // /api/* is not handled here: app/api/[...path]/route.js forwards it to the NestJS backend (API_URL).
   async headers() {
     // No blanket Access-Control-Allow-Origin: pages are same-origin only. The backend sends CORS
@@ -48,6 +49,8 @@ const nextConfig = {
       { source: '/(.*)', headers: security },
       // Static brand assets: cache for a day, revalidate in the background.
       { source: '/:all*(png|ico|svg|webp|woff2)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      // Fonts never change under the same name: a new version of one gets a new file name.
+      { source: '/fonts/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },
 };

@@ -23,7 +23,15 @@ const release = (frame) => (frame.url ? URL.revokeObjectURL(frame.url) : frame.i
 const WINDOW = 12; // decoded frames kept on each side of the playhead
 const PARALLEL = 4; // frames fetched at a time
 
-export function createFrameFilm({ count, url, onFrame }) {
+// The first frame, then every fourth, then the ones between them: after a quarter of the download the whole film
+// can be scrubbed, and it gets finer from there. `half` leaves out every other frame.
+const inOrder = (count, half) => {
+  const list = [];
+  for (const [from, step] of [[0, 4], [2, 4], ...(half ? [] : [[1, 2]])]) for (let i = from; i < count; i += step) list.push(i);
+  return list;
+};
+
+export function createFrameFilm({ count, url, onFrame, half = false }) {
   const blobs = new Array(count).fill(null);
   const frames = new Map(); // index -> decoded frame
   const busy = new Set();
@@ -52,14 +60,15 @@ export function createFrameFilm({ count, url, onFrame }) {
   }
 
   return {
-    /** Fetch the first frame, then the rest in order. Safe to call more than once. */
+    /** Fetch the first frame, then the rest. Safe to call more than once. */
     load() {
       if (started) return;
       started = true;
+      const order = inOrder(count, half);
       let next = 1;
       const worker = async () => {
-        while (alive && next < count) {
-          const i = next++;
+        while (alive && next < order.length) {
+          const i = order[next++];
           try { await fetchFrame(i); } catch { /* a missing frame is drawn from its neighbour */ }
         }
       };

@@ -38,7 +38,7 @@ export default function LoginPanel({ next, onDone, idPrefix = '', autoFocus = fa
     <form onSubmit={submit}>
       <F l="Email" id={`${idPrefix}email`} n="email" type="email" autoComplete="email" inputMode="email" maxLength={120} error={errs.email} autoFocus={autoFocus}/>
       <PasswordField l="Password" id={`${idPrefix}password`} n="password" autoComplete="current-password" error={errs.password}/>
-      <div className="-mt-2 mb-6 text-right"><Link href={withNext('/forgot-password', next)} className="text-link text-sm">Forgot password?</Link></div>
+      <div className="-mt-5 mb-3 text-right"><Link href={withNext('/forgot-password', next)} className="text-link inline-block py-3 text-sm">Forgot password?</Link></div>
       <button className="btn w-full" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       <div aria-live="polite">{msg && <p role="alert" className="msg bad">{msg}</p>}</div>
     </form>

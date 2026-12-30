@@ -6,10 +6,9 @@ import { categories } from '@/lib/catalog';
 
 // One icon colour per category, so a chip can be spotted while the row slides past.
 const TONES = ['#5ec8f2', '#5aa9ff', '#ffc53d', '#67d7ee', '#b794ff', '#ff9166', '#ffd24a', '#e8a868', '#ff7d7d', '#7fa8ff', '#f2a65a', '#ff86bd', '#53d6b5', '#d59bff', '#ff8a5c', '#6fcf97', '#6cc4ff', '#8bdc65'];
-const HEADER = 160; // site header + this bar: a section above this line is the one being read
 
-// The sticky row of category chips: arrow buttons on both sides instead of a scrollbar, and the
-// chip of the section on screen is highlighted and kept in view.
+// The sticky row of category chips: arrow buttons on both sides instead of a scrollbar (phones: it is
+// swiped), and the chip of the section on screen is highlighted and kept in view.
 export default function CategoryRail({ onPick }) {
   const rail = useRef(null);
   const picked = useRef(false); // a chip was clicked: keep it lit until the visitor scrolls on their own
@@ -34,8 +33,9 @@ export default function CategoryRail({ onPick }) {
       frame = 0;
       if (picked.current) return;
       const on = categories.map((c) => document.getElementById(c.slug)).filter(Boolean);
+      const line = on.length ? parseFloat(getComputedStyle(on[0]).scrollMarginTop) + 8 : 0; // where a jump to a section puts it: just under this bar
       const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      const now = atEnd ? on.at(-1) : on.filter((s) => s.getBoundingClientRect().top <= HEADER + 8).at(-1);
+      const now = atEnd ? on.at(-1) : on.filter((s) => s.getBoundingClientRect().top <= line).at(-1);
       setActive(now ? now.id : 'all');
     };
     const onScroll = () => { frame ||= requestAnimationFrame(spy); };

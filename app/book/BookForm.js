@@ -90,13 +90,14 @@ export default function BookForm({ initial }) {
   return (<main id="main" tabIndex={-1}><section className="page-top"><div className="wrap" style={{maxWidth:760}}>
     <span className="eyebrow">{pro ? 'Join as a pro' : 'Book'}</span>
     <h1 className="title !text-[clamp(30px,4vw,42px)]">{pro ? 'Join as a professional' : cat ? `Book ${cat.name}` : 'Book a service'}</h1>
-    <p className="lead mb-8">{pro ? 'Electricians, plumbers, cleaners, technicians and beauty experts: apply once and get jobs in your city.' : 'Tell us what you need and when. A vetted professional confirms by phone and comes to your door.'}</p>
-    <div className="mb-8 flex flex-wrap gap-3" role="group" aria-label="I am">
-      <button type="button" aria-pressed={!pro} onClick={() => switchRole('customer')} className={`btn btn-sm ${!pro?'is-active':'btn-ghost'}`}>I need a service</button>
-      <button type="button" aria-pressed={pro} onClick={() => switchRole('electrician')} className={`btn btn-sm ${pro?'is-active':'btn-ghost'}`}>I am a professional</button></div>
-    {needsLogin && <p className="hint -mt-4 mb-6">You need an account to book. <button type="button" className="text-link" onClick={login}>Log in or sign up</button></p>}
+    <p className="lead mb-6 sm:mb-8">{pro ? 'Electricians, plumbers, cleaners, technicians and beauty experts: apply once and get jobs in your city.' : 'Tell us what you need and when. A vetted professional confirms by phone and comes to your door.'}</p>
+    <div className="mb-6 grid grid-cols-[1fr_1.2fr] gap-3 sm:mb-8 sm:flex sm:flex-wrap" role="group" aria-label="I am">
+      <button type="button" aria-pressed={!pro} onClick={() => switchRole('customer')} className={`btn btn-sm max-sm:px-2 ${!pro?'is-active':'btn-ghost'}`}>I need a service</button>
+      <button type="button" aria-pressed={pro} onClick={() => switchRole('electrician')} className={`btn btn-sm max-sm:px-2 ${pro?'is-active':'btn-ghost'}`}>I am a professional</button></div>
+    {/* There from the start, so the form does not jump when the session has been checked; hidden for members (.for-guests in profile-menu.css). */}
+    {!pro && status !== 'in' && <p className="for-guests hint -mt-3 mb-5 sm:-mt-4 sm:mb-6">You need an account to book. <button type="button" className="text-link max-sm:min-h-[44px]" onClick={login}>Log in or sign up</button></p>}
     {/* Not keyed by the user: logging in fills the empty fields and keeps what was typed. */}
-    <form key={role} ref={formEl} onSubmit={submit} onFocusCapture={onFocus} className="card static !p-6 sm:!p-8">
+    <form key={role} ref={formEl} onSubmit={submit} onFocusCapture={onFocus} className="card static sm:!p-8">
       <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
       {!pro && <>
         <div className="grid gap-x-5 sm:grid-cols-2">

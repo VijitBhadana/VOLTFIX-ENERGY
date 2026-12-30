@@ -3,10 +3,16 @@
 .pm-badge{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;background:var(--chip);border:1px solid rgba(47,163,92,.55);color:var(--mint);font-weight:700;font-size:15px;letter-spacing:.02em;line-height:1;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .pm-badge:hover,.pm-badge[aria-expanded="true"]{border-color:var(--volt);box-shadow:0 0 0 3px rgba(47,163,92,.18)}
 .pm-badge:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+/* While the session is being checked, in a browser that was signed in last time (Navbar.js, app/layout.js) */
+.sk.pm-wait{display:none;flex:none;width:40px;height:40px;border-radius:999px}
+html[data-member] .pm-wait{display:block}html[data-member] .for-guests{display:none}
+@media(max-width:767.98px),(pointer:coarse){.pm>.pm-badge,.sk.pm-wait{width:44px;height:44px}}
 
 .pm-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:1;width:min(272px,calc(100vw - 32px));padding:6px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);box-shadow:0 24px 48px -16px rgba(0,0,0,.75);animation:pm-in .16s ease-out}
 @keyframes pm-in{from{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.pm-panel{animation:none}}
+/* phones: from the right edge of the page, not of the badge, which has the menu button beside it */
+@media(max-width:639.98px){.pm{position:static}.pm-panel{right:var(--pad);top:calc(100% + 6px)}}
 
 .pm-who{display:flex;align-items:center;gap:12px;padding:10px 10px 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .pm-who .pm-badge{flex:none;width:36px;height:36px;font-size:14px;cursor:default;box-shadow:none;border-color:rgba(47,163,92,.55)}

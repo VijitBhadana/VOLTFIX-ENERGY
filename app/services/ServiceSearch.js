@@ -23,7 +23,7 @@ export default function ServiceSearch({ value, onChange }) {
         <input id="svc-q" type="search" value={value} onChange={(e) => onChange(e.target.value)} autoComplete="off" maxLength={60} />
         {!value && <span className="svc-hint" aria-hidden="true">Search for <span key={i}>“{HINTS[i]}”</span></span>}
       </div>
-      {value && <button type="button" onClick={() => onChange('')} className="rounded-md p-2 text-tx2 hover:text-white" aria-label="Clear search"><X size={16} aria-hidden="true" /></button>}
+      {value && <button type="button" onClick={() => onChange('')} className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-tx2 hover:text-white" aria-label="Clear search"><X size={18} aria-hidden="true" /></button>}
     </div>
   );
 }

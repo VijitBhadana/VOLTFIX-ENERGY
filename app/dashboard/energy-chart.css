@@ -1,0 +1,17 @@
+/* The bar chart on /dashboard (EnergyChart.js). .bars is the plot itself: the numbers of the scale hang outside it on
+   the left, the months below. --v is how high a bar reaches. */
+.bars{position:relative;height:216px;margin:30px 0 36px 38px}
+.bars-grid span{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.bars-grid span:first-child{border-color:#3a4741}
+.bars-grid i{position:absolute;right:calc(100% + 10px);top:0;transform:translateY(-50%);font-style:normal;font-size:12.5px;line-height:1;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bars-cols{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.bars-hit{position:relative;display:block;height:100%;border-radius:6px}.bars-hit:focus{outline:0}.bars-hit:focus-visible{outline:2px solid var(--volt);outline-offset:-1px}
+.bars-hit>span{position:absolute;left:50%;transform:translateX(-50%)}
+.bars-bar{bottom:0;width:min(24px,64%);height:var(--v);border-radius:4px 4px 0 0;background:var(--volt);transition:background-color .15s}
+.bars-hit:focus .bars-bar{background:#4cc07b}@media(hover:hover){.bars-hit:hover .bars-bar{background:#4cc07b}}
+.bars-peak{bottom:calc(var(--v) + 6px);font-size:13px;font-weight:600;line-height:1;color:#fff}
+.bars-month{top:calc(100% + 10px);font-size:13px;line-height:1;color:var(--tx2)}
+.bars-tip{z-index:1;bottom:calc(var(--v) + 8px);padding:7px 11px;border-radius:8px;border:1px solid var(--line-2);background:#0b100e;box-shadow:0 10px 24px -8px rgba(0,0,0,.8);font-size:13px;line-height:1.4;color:var(--tx2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.bars-tip b{display:block;font-size:15px;color:#fff}
+.bars-hit:focus .bars-tip{opacity:1}@media(hover:hover){.bars-hit:hover .bars-tip{opacity:1}}
+.bars-cols li:last-child .bars-tip{left:auto;right:-8px;transform:none}
+.bars-table summary{display:inline-flex;align-items:center;min-height:44px;color:var(--volt);font-size:14px;font-weight:600;cursor:pointer}.bars-table summary:hover{text-decoration:underline}

@@ -93,19 +93,25 @@ void main() {
   color = vec4(c, 1.0);
 }`;
 
-/** null when the browser has no WebGL 2. */
-export function createCloth(canvas) {
+/** Resolves to null when the browser has no WebGL 2. */
+export async function createCloth(canvas) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true });
   if (!gl) return null;
   let u = null, count = 0, texture = null, picture = null, lost = false;
 
-  const build = () => {
+  // Compiling takes a while on a phone. Where the browser can do it in the background, wait for it there
+  // (asking for LINK_STATUS too early would freeze the page until it is done).
+  const background = gl.getExtension('KHR_parallel_shader_compile');
+  const compile = () => {
     const shader = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
     gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
     gl.bindAttribLocation(prog, 0, 'uv');
     gl.linkProgram(prog);
+    return prog;
+  };
+  const build = (prog) => {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
     gl.useProgram(prog);
     u = Object.fromEntries(['p', 't', 'size', 'src', 'pleats'].map((n) => [n, gl.getUniformLocation(prog, n)]));
@@ -144,10 +150,12 @@ export function createCloth(canvas) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     gl.generateMipmap(gl.TEXTURE_2D);
   }
-  if (!build()) return null;
+  const program = compile();
+  while (background && !gl.isContextLost() && !gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)) await new Promise((r) => { setTimeout(r, 16); });
+  if (gl.isContextLost() || !build(program)) return null;
 
   const onLost = (e) => { e.preventDefault(); lost = true; };
-  const onBack = () => { lost = false; build(); };
+  const onBack = () => { lost = false; build(compile()); };
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onBack);
 

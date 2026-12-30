@@ -6,7 +6,7 @@ const points = [
   [ShieldCheck, 'Your account stays yours', 'Codes by email, passwords stored only as strong hashes, and you can sign out every device at once.'],
 ];
 
-/** Two columns on desktop: why an account helps (left), the form card (right). */
+/** Two columns on desktop: why an account helps (left), the form card (right). Used by the layout.js of each route, so it stands while the form loads. */
 export default function AuthShell({ eyebrow, heading, children }) {
   return (<main id="main" tabIndex={-1}><section className="page-top pb-20"><div className="wrap">
     <div className="auth-shell">

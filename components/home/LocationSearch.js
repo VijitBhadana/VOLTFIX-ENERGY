@@ -31,7 +31,7 @@ export default function LocationSearch() {
         <label htmlFor="hero-location" className="sr-only-x">Your city</label>
         <input id="hero-location" list="served-cities" value={value} onChange={(e) => { setValue(e.target.value); setMiss(''); }} placeholder="Enter your location" autoComplete="address-level2" maxLength={60} />
         <datalist id="served-cities">{cities.map((c) => <option key={c} value={c} />)}</datalist>
-        <button className="btn btn-sm px-5">Search</button>
+        <button className="btn btn-sm px-5 max-[359px]:px-3.5">Search</button>
       </div>
       <p role="status" className={`text-[13.5px] leading-relaxed text-tx2 ${miss ? 'mt-2' : ''}`}>
         {miss && <>We are not in “{miss}” yet. We serve {cities.join(', ')}.</>}
