@@ -72,7 +72,7 @@ export function paintSection(section, canvas, width, height, skip = () => false)
     if (skip(el)) return;
     const s = getComputedStyle(el);
     if (s.display === 'none' || s.visibility === 'hidden') return;
-    const a = alpha * Number(s.opacity);
+    const a = el === section ? 1 : alpha * Number(s.opacity); // the section itself is hidden while the cloth is out
     if (a < 0.02) return;
     const b = place(el.getBoundingClientRect());
     if (b.y > height || (b.h && b.y + b.h < 0)) return;

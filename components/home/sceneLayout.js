@@ -8,13 +8,27 @@ const unit = () => (window.innerWidth < 768 ? 2 : 2.6); // phones: a flick cover
 
 export const sceneEnd = (hasCloth) => (hasCloth ? CLOTH[1] : PLAIN_END);
 
+export const isTouch = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+// How much of the page the scene covers. On a phone innerHeight is not enough: the address bar folds away while
+// scrolling, and in Safari the page also shows behind it, so the next section would peek out under the scene.
+// The screen's own height is always enough. Never more than the hero itself, which has to fill it.
+function coverHeight(heroH) {
+  const seen = window.innerHeight;
+  if (!isTouch()) return seen;
+  const { width, height } = window.screen; // iPhones do not swap these when turned
+  const full = window.innerWidth > seen ? Math.min(width, height) : Math.max(width, height);
+  return Math.max(seen, Math.min(full, heroH, Math.round(seen * 1.35)));
+}
+
 /** Sets the scene's length and the hero's resting place (read by .hero-scene in globals.css), and returns them. */
 export function layoutScene(root, end) {
-  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-  const heroH = root.querySelector('.hero').offsetHeight;
+  const vw = document.documentElement.clientWidth, heroH = root.querySelector('.hero').offsetHeight;
+  const vh = coverHeight(heroH);
   const stick = Math.min(0, vh - heroH); // a hero taller than the screen holds with its bottom edge on screen
-  const run = vh * unit() * end;
+  const run = window.innerHeight * unit() * end;
   root.style.setProperty('--vh', `${vh}px`);
+  root.nextElementSibling?.style.setProperty('--vh', `${vh}px`); // pulled up under the hero by exactly this much
   root.style.setProperty('--stick', `${stick}px`);
   root.style.setProperty('--run', `${run}px`);
   return { vw, vh, heroH, stick, run };

@@ -97,6 +97,8 @@ header.site{position:fixed;inset:0 0 auto 0;z-index:160;height:var(--nav);backgr
 .hero-scene.is-live .hero{position:sticky;top:var(--stick,0px);z-index:2;border-bottom:0}
 .hero-scene.is-live .hero:before{content:"";position:absolute;inset:auto 0 0;height:1px;background:#1b2420}
 .hero-scene.is-live+section{position:relative;z-index:1;margin-top:calc(var(--vh,100vh)*-1);padding-top:calc(var(--nav) + 20px)}
+/* Until the scene is over the section is only seen on the cloth, never in a gap under the hero. (Not visibility: its photos must load.) */
+.hero-scene[data-under]+section{opacity:0}
 .tb-scene{position:absolute;left:0;right:0;bottom:0;height:var(--vh,100vh);overflow:hidden;pointer-events:none;visibility:hidden}
 .hero-scene.is-live .tb-scene{visibility:visible}
 .tb-backdrop{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 70% 62% at 50% 54%,#0a0e0f 0%,#070a0a 50%,var(--bg) 100%)}

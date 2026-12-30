@@ -3,7 +3,7 @@ import scene from './toolbox-scene.json';
 import { createFrameFilm } from './frameFilm';
 import { createCloth } from './cloth';
 import { paintSection } from './sectionPainter';
-import { CLOTH, layoutScene, sceneEnd } from './sceneLayout';
+import { CLOTH, isTouch, layoutScene, sceneEnd } from './sceneLayout';
 
 // The animation of the hero's scroll scene. HeroScene.js explains the scene and loads this file once the page is up.
 
@@ -177,7 +177,7 @@ export async function startScene(root) {
     // The film's frame: on landscape screens a little taller than the space under the header, so
     // its top and bottom edges sit off screen; never so wide that the open box at the end of the
     // film's push-in runs off the sides (on portrait screens that is the limit).
-    const avail = vh - NAV, openW = (scene.open.right - scene.open.left) / 100;
+    const avail = window.innerHeight - NAV, openW = (scene.open.right - scene.open.left) / 100;
     const cw = Math.min((avail * 1.03) / RATIO, (vw * 0.96) / openW), ch = cw * RATIO;
     const left = (vw - cw) / 2, top = NAV + (avail - ch) / 2; // inside the scene layer
     gsap.set(box, { left, top, width: cw, height: ch });
@@ -264,6 +264,7 @@ export async function startScene(root) {
     const p = Math.min(1, Math.max(0, (window.scrollY - g.start) / g.run)), moved = p !== at;
     at = p;
     root.toggleAttribute('data-zooming', p > 0.002);
+    root.toggleAttribute('data-under', p < 1); // the next section waits unseen (globals.css)
     return moved;
   };
   const follow = () => { if (read()) chase(at, tl.totalProgress()); };
@@ -275,7 +276,7 @@ export async function startScene(root) {
     measure();
     jump();
   };
-  const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const touch = isTouch();
   let resizing = 0;
   const onResize = () => {
     // On a phone the address bar comes and goes while scrolling: that is not a new size.
@@ -308,6 +309,7 @@ export async function startScene(root) {
     cloth?.dispose();
     film.dispose();
     root.removeAttribute('data-zooming');
+    root.removeAttribute('data-under');
     root.removeAttribute('data-open');
     root.removeAttribute('data-done');
   };
