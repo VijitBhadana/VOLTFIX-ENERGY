@@ -1,0 +1,23 @@
+/* The admin panel (app/admin/AdminPanel.js). Colours and buttons are the site's own (globals.css). */
+.adm-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.adm-stats{gap:20px}}@media(min-width:1024px){.adm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.adm-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.adm-search{flex:1 1 280px;color:var(--tx2)}.adm-search input::-webkit-search-cancel-button{filter:invert(.7)}
+.adm-filter{display:flex;gap:8px}
+/* one person, booking or event: its name, a tag at the right, then lines of small print */
+.adm-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.adm-list>.adm-row:first-child{border-top:0}
+.adm-row>*{min-width:0;overflow-wrap:anywhere}
+.adm-sub{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;font-size:13.5px;line-height:1.6;color:var(--tx2)}.adm-sub>*{min-width:0}
+.adm-open{justify-self:start;padding:6px 0;margin:-6px 0;text-align:left;font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:rgba(47,163,92,.6);text-underline-offset:4px}.adm-open:hover{color:var(--mint)}
+@media(pointer:coarse){.adm-open,.adm-sub .text-link{min-height:44px;margin:-8px 0}}
+.adm-banned{gap:5px;border-color:rgba(255,139,151,.45);color:var(--bad)}
+.adm-top li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.adm-top li:first-child{border-top:0}.adm-top b{color:#fff}
+.adm-pages{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--tx2)}
+.adm-sheet{width:min(640px,calc(100vw - 24px))}
+.adm-sheet h2{overflow-wrap:anywhere}.adm-sheet h3{margin-bottom:10px;font-size:16px}
+.adm-sheet section{padding:20px 0 0;margin-top:20px;border-top:1px solid var(--line-2)}
+.adm-card{display:block;width:100%;max-height:420px;margin-top:14px;object-fit:contain;border-radius:10px;background:#0a0f0d}
+.adm-ban{background:#a32a38;border-color:#a32a38}.adm-ban:hover{background:#b93242;border-color:#b93242;box-shadow:none}
+/* the sheet can be long: its close button stays in reach */
+.adm-sheet .login-gate-x{position:sticky;top:10px;right:auto;z-index:2;float:right;margin:-16px -10px 0 8px;background:var(--surface);border:1px solid var(--line-2)}.adm-sheet h2{padding-right:0}

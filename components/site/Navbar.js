@@ -9,12 +9,12 @@ import { logout, useSession } from '@/lib/auth';
 // Header links from the design. "How It Works" and "About Us" are sections of the home page.
 const nav = [['Home', '/'], ['Services', '/services'], ['How It Works', '/#how-it-works'], ['About Us', '/#about'], ['Contact', '#contact']];
 const menu = [...nav.slice(0, 4), ['Compare solar installers', '/compare'], ['Solar subsidy calculator', '/calculator'], ['Join as a professional', '/signup?role=pro'], ['Contact', '#contact']];
-const accountMenu = (signedIn) => (signedIn ? [['Profile', '/account']] : [['Log in', '/login'], ['Sign up', '/signup']]);
+const accountMenu = (signedIn, admin) => (admin ? [['Admin panel', '/admin']] : signedIn ? [['Profile', '/account']] : [['Log in', '/login'], ['Sign up', '/signup']]);
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { status, user } = useSession();
+  const { status, user, admin } = useSession();
   const signedIn = status === 'in';
   const burger = useRef(null);
 
@@ -43,7 +43,8 @@ export default function Navbar() {
           {/* Log In / Sign Up as in the design; once signed in, a profile badge at the far right instead (its menu:
               Profile, Log out). While the session is being checked, a browser that was signed in last time shows the
               badge's outline (html[data-member], profile-menu.css), any other the buttons. */}
-          {!signedIn && <>
+          {admin && <Link href="/admin" className="btn btn-ghost btn-sm hidden md:inline-flex">Admin panel</Link>}
+          {!signedIn && !admin && <>
             <Link href="/login" data-track="nav_click" data-track-label="login" aria-current={current('/login')} className="nav-link for-guests hidden px-1 md:inline-flex">Log In</Link>
             <Link href="/signup" data-track="cta_click" data-track-label="nav_signup" data-track-where="header" className="btn btn-ghost btn-sm for-guests hidden md:inline-flex">Sign Up</Link>
           </>}
@@ -56,9 +57,9 @@ export default function Navbar() {
     </header>
     <div id="site-menu" className={`overlay ${open ? 'open' : ''}`} aria-hidden={!open} {...(open ? {} : { inert: true })}>
       <div className="mx-auto w-full max-w-3xl">
-        <nav aria-label="Menu">{[...menu, ...accountMenu(signedIn)].map(([l, h], i) => <Link key={l} href={h} data-track="nav_click" data-track-label={l} data-track-where="menu" onClick={() => setOpen(false)}><i>{String(i + 1).padStart(2, '0')}</i>{l}</Link>)}</nav>
+        <nav aria-label="Menu">{[...menu, ...accountMenu(signedIn, admin)].map(([l, h], i) => <Link key={l} href={h} data-track="nav_click" data-track-label={l} data-track-where="menu" onClick={() => setOpen(false)}><i>{String(i + 1).padStart(2, '0')}</i>{l}</Link>)}</nav>
         <Link href="/book" onClick={() => setOpen(false)} className="btn mt-8 w-full sm:hidden">Book a Service</Link>
-        {signedIn && <button type="button" className="btn btn-ghost mt-3 w-full" onClick={() => logout()}>Log out</button>}
+        {(signedIn || admin) && <button type="button" className="btn btn-ghost mt-3 w-full" onClick={() => logout()}>Log out</button>}
       </div>
     </div>
   </>);

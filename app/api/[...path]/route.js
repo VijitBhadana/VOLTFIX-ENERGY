@@ -30,6 +30,9 @@ function clientIp(headers) {
   const ip = (pick ? list[0] : list[list.length - HOPS]) || '';
   return isIP(ip) ? ip : '';
 }
+// The same value as PROXY_SECRET of the backend: proves that a call comes from this server, so the backend can
+// refuse everybody else and trust the visitor's IP sent with it. Server-side only, never NEXT_PUBLIC_.
+const PROXY_SECRET = (process.env.PROXY_SECRET || '').trim();
 const FORWARD_RESPONSE = ['cache-control', 'content-type', 'retry-after'];
 
 const fail = (status, error) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -46,6 +49,10 @@ async function proxy(req, { params }) {
   }
   const ip = clientIp(req.headers);
   if (ip) headers.set('x-forwarded-for', ip);
+  if (PROXY_SECRET) {
+    headers.set('x-proxy-secret', PROXY_SECRET);
+    if (ip) headers.set('x-client-ip', ip);
+  }
   // Lets the backend's CSRF check recognise requests that come from this site.
   headers.set('x-forwarded-host', req.headers.get('x-forwarded-host') || req.headers.get('host') || url.host);
   headers.set('x-forwarded-proto', req.headers.get('x-forwarded-proto') || url.protocol.replace(':', ''));

@@ -14,7 +14,7 @@ function Tracker() {
   useEffect(() => {
     const first = !window.__vfFirstPv;
     window.__vfFirstPv = true;
-    track('pageview', first ? attribution() : {});
+    if (!pathname.startsWith('/admin')) track('pageview', first ? attribution() : {});
   }, [pathname]);
 
   // Declarative click tracking: <a data-track="cta_click" data-track-label="hero_compare"> works in

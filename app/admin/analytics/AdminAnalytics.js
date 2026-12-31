@@ -1,7 +1,9 @@
 'use client';
-import { useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { Loading, Sk } from '@/components/ui/Skeleton';
 import { Stat, StatLoading } from '@/components/ui/Stat';
+import { useSession } from '@/lib/auth';
 
 const pct = (v) => (v == null ? '–' : v + '%');
 const STATS = 'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4';
@@ -24,15 +26,18 @@ function ReportLoading() {
   </Loading>);
 }
 
-// The token is held in memory only (never localStorage) and sent as a Bearer header to /api/analytics/summary.
+// Signed in to the admin panel: nothing to type. Otherwise ADMIN_TOKEN, which is held in memory only (never localStorage) and sent as a Bearer header to /api/analytics/summary.
 export default function AdminAnalytics() {
   const [token, setToken] = useState(''); const [days, setDays] = useState(7);
   const [data, setData] = useState(null); const [err, setErr] = useState(null); const [busy, setBusy] = useState(false);
 
+  const { admin } = useSession();
+  useEffect(() => { if (admin) load(); }, [admin]); // eslint-disable-line react-hooks/exhaustive-deps
+
   async function load(e, d = days) {
     e?.preventDefault(); setBusy(true); setErr(null);
     try {
-      const res = await fetch(`/api/analytics/summary?days=${d}`, { headers: { Authorization: `Bearer ${token.trim()}` }, cache: 'no-store' });
+      const res = await fetch(`/api/analytics/summary?days=${d}`, { headers: admin ? {} : { Authorization: `Bearer ${token.trim()}` }, cache: 'no-store' });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(res.status === 401 ? 'Wrong token.' : j.error || 'Could not load analytics.');
       setData(j);
@@ -41,9 +46,9 @@ export default function AdminAnalytics() {
 
   const t = data?.totals;
   return (<main id="main" tabIndex={-1}><section className="page-top"><div className="wrap">
-    <div className="eyebrow">Admin</div><h1 className="title">Site analytics</h1>
+    {admin ? <Link href="/admin" className="eyebrow">← Admin panel</Link> : <div className="eyebrow">Admin</div>}<h1 className="title">Site analytics</h1>
     <form onSubmit={load} className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex">
-      <div className="field !mb-0 max-sm:col-span-2 sm:flex-1"><label htmlFor="tok">Admin token</label><input id="tok" type="password" autoComplete="off" required value={token} onChange={e => setToken(e.target.value)} /></div>
+      {!admin && <div className="field !mb-0 max-sm:col-span-2 sm:flex-1"><label htmlFor="tok">Admin token</label><input id="tok" type="password" autoComplete="off" required value={token} onChange={e => setToken(e.target.value)} /></div>}
       <div className="field !mb-0 sm:w-[140px]"><label htmlFor="days">Window</label><select id="days" value={days} onChange={e => { const d = Number(e.target.value); setDays(d); if (data) load(null, d); }}>{[1, 7, 30, 90].map(d => <option key={d} value={d}>{d} day{d > 1 ? 's' : ''}</option>)}</select></div>
       <button className="btn min-h-[51px]" disabled={busy}>{busy ? 'Loading…' : 'Load'}</button>
     </form>

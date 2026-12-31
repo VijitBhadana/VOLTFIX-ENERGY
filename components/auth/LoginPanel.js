@@ -22,6 +22,8 @@ export default function LoginPanel({ next, onDone, idPrefix = '', autoFocus = fa
     const body = Object.fromEntries(new FormData(form));
     setBusy(true); setErrs({}); setMsg(null);
     const r = await post('/api/auth/login', body);
+    // The admin's email and password: straight to the panel, wherever this form was opened.
+    if (r.ok && r.data.admin) { window.location.assign('/admin'); return; }
     setBusy(false);
     if (!r.ok) {
       setErrs(r.data.fields || {}); setMsg(r.data.error); focusFirstError(form);
