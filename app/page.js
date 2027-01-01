@@ -15,7 +15,7 @@ export const metadata = { alternates: { canonical: '/' } };
 const steps = [
   [Search, 'Choose a service', `Pick from ${services.length} services in ${categories.length} categories, or search for the one you need.`],
   [CalendarCheck, 'Pick a date', 'Tell us your city, a preferred date and anything the professional should know.'],
-  [UserRoundCheck, 'We confirm and come over', 'A professional confirms by phone and arrives at your door, ready to work.'],
+  [UserRoundCheck, 'A professional comes over', 'A professional near you accepts, and you see who is coming. Give them your start code at the door.'],
 ];
 
 const more = categories.filter((c) => !c.featured); // the categories without a card on this page
@@ -128,7 +128,7 @@ export default function Home() {
           <div className="mt-6 rounded-xl border border-line bg-[var(--surface)] p-5">
             <h3 className="text-[17px] font-semibold">Are you a professional?</h3>
             <p className="mt-1 text-[15px] text-tx2">Electricians, plumbers, cleaners, technicians and beauty experts: join VoltFix and get jobs near you.</p>
-            <Link href="/book?role=electrician" data-track="cta_click" data-track-label="about_join" data-track-where="home_about" className="link-arrow mt-3">Join as a professional <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/work" data-track="cta_click" data-track-label="about_join" data-track-where="home_about" className="link-arrow mt-3">Join as a professional <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
         <dl className="grid grid-cols-2 gap-3 sm:gap-5">

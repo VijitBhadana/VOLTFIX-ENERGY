@@ -3,18 +3,21 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { LogOut } from 'lucide-react';
-import { BookingList, BookingListLoading } from '@/components/bookings/BookingList';
+import BookingCards from '@/components/bookings/BookingCards';
+import { BookingListLoading } from '@/components/bookings/BookingList';
 import { PasswordField } from '@/components/forms/Field';
 import { Sk } from '@/components/ui/Skeleton';
 import { focusFirstError, logout, post, useSession } from '@/lib/auth';
 import { useMyBookings, when } from '@/lib/bookings';
+import { useNews } from '@/lib/notifications';
 
 function Bookings() {
-  const { rows, err } = useMyBookings();
+  const { rows, err, reload } = useMyBookings();
+  useNews(reload);
   if (err) return <p role="alert" className="msg bad">{err}</p>;
   if (!rows) return <BookingListLoading />;
   if (!rows.length) return <p className="hint">No bookings yet. Bookings you make while logged in show up here. <Link href="/services" className="text-link">Explore services</Link></p>;
-  return <BookingList rows={rows} />;
+  return <BookingCards rows={rows} reload={reload} />;
 }
 
 function ChangePassword() {
@@ -75,9 +78,9 @@ export default function AccountClient() {
     <div className="mt-3 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <div className="grid content-start gap-4 sm:gap-6">
         <div className="card static"><div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-lg">Your bookings</h2><Link href="/book" className="btn btn-sm">Book a service</Link></div><Bookings/></div>
-        {user?.role === 'pro' && <div className="card static"><h2 className="mb-2 text-lg">Your professional profile</h2>
-          <p className="hint mb-4">Tell us your trade, city and experience so we can send you jobs. We call every professional before their first job.</p>
-          <Link href="/book?role=electrician" className="btn btn-ghost btn-sm max-sm:w-full">Complete your application</Link></div>}
+        {user?.role === 'pro' && <div className="card static"><h2 className="mb-2 text-lg">Your work</h2>
+          <p className="hint mb-4">New requests, your jobs, and the services you offer.</p>
+          <Link href="/work" className="btn btn-sm max-sm:w-full">My jobs</Link></div>}
       </div>
       <div className="grid content-start gap-4 sm:gap-6">
         <div className="card static"><h2 className="mb-4 text-lg">Profile</h2>

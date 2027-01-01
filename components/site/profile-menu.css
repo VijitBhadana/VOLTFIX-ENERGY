@@ -27,3 +27,16 @@ html[data-member] .pm-wait{display:block}html[data-member] .for-guests{display:n
 .pm-item:hover svg{color:var(--mint)}
 .pm-item:focus-visible{outline:2px solid var(--volt);outline-offset:-2px}
 .pm-item:disabled{opacity:.6;cursor:wait}
+
+/* Notifications (components/site/NotificationBell.js) */
+.pm-badge.pm-bell{position:relative;background:transparent;border-color:var(--line-2);color:#d4dbd7}
+.pm-count{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#c2303f;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:0;box-shadow:0 0 0 2px var(--bg)}
+.pm-news{width:min(360px,calc(100vw - 32px));max-height:min(520px,calc(100dvh - 110px));overflow-y:auto;overscroll-behavior:contain}
+.pm-news-h{padding:10px 10px 8px;font-size:16px}
+.pm-news li{border-top:1px solid var(--line)}
+.pm-note{display:block;padding:11px 10px;border-radius:8px;font-size:14px;line-height:1.5;color:var(--tx2);overflow-wrap:anywhere;transition:background-color .15s}.pm-note:hover{background:rgba(255,255,255,.05)}
+.pm-note:focus-visible{outline:2px solid var(--volt);outline-offset:-2px}
+.pm-note b,.pm-note>span,.pm-note small{display:block}.pm-note b{font-weight:600;color:#fff}.pm-note small{margin-top:2px;font-size:12.5px;color:var(--tx3)}
+.pm-note b i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--volt);vertical-align:.08em}
+/* small phones: bell, badge and menu button need the room of the second word of the logo */
+@media(max-width:389.98px){html[data-member] header.site .logo-2{display:none}}

@@ -15,7 +15,7 @@ export default function Logo({ size = 'md' }) {
     <span className="flex items-center gap-2 min-[380px]:gap-2.5">
       <LogoMark className={big ? 'h-9 w-9' : 'h-7 w-7 min-[380px]:h-8 min-[380px]:w-8'} />
       <span className={`${big ? 'text-[22px]' : 'text-[17px] min-[380px]:text-[19px]'} whitespace-nowrap font-extrabold leading-none tracking-[-0.01em] text-white`}>
-        VOLTFIX <span className="text-volt">ENERGY</span>
+        VOLTFIX<span className="logo-2 text-volt"> ENERGY</span>
       </span>
     </span>
   );

@@ -70,7 +70,7 @@ export default function SignupForm({ next, role: initialRole }) {
     dropPending();
     setUser(r.data.user);
     track('sign_up', { role: r.data.user.role });
-    router.replace(safeNext(next, '/account?welcome=1'));
+    router.replace(safeNext(next, r.data.user.role === 'pro' ? '/work' : '/account?welcome=1'));
     router.refresh();
   }
 

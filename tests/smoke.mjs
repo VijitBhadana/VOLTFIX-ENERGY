@@ -4,7 +4,7 @@
 // It makes up to 3 POST /api/bookings calls and the backend allows 5 per IP per 10 minutes, so a second run
 // inside that window gets 429s. Wait it out or restart the backend (the limiter is in memory).
 // Booking needs an account: set SMOKE_EMAIL and SMOKE_PASSWORD (an existing account) to also test real bookings.
-// It writes real rows (bookings, an electrician, a calculator report, events): use a dev database.
+// It writes real rows (bookings, a calculator report, events): use a dev database.
 const BASE = (process.env.BASE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
 let failed = 0;
 const ok = (name, cond, extra = '') => { console.log(`${cond ? '✓' : '✗'} ${name}${cond ? '' : ' ' + extra}`); if (!cond) failed++; };
@@ -13,7 +13,7 @@ const post = (path, body, headers = {}) => req(path, { method: 'POST', headers: 
 const inTwoDays = new Date(Date.now() + 5.5 * 3600e3 + 2 * 86400e3).toISOString().slice(0, 10);
 
 // ── pages ──
-for (const p of ['/', '/services', '/services?city=Pune', '/compare', '/calculator', '/book', '/book?category=salon-men', '/book?role=electrician&service=Solar%20AMC', '/dashboard', '/privacy', '/admin/analytics', '/login', '/signup', '/signup?role=pro', '/forgot-password']) {
+for (const p of ['/', '/services', '/services?city=Pune', '/compare', '/calculator', '/book', '/book?category=salon-men', '/work', '/dashboard', '/privacy', '/admin/analytics', '/login', '/signup', '/signup?role=pro', '/forgot-password']) {
   const r = await req(p); const html = await r.text();
   ok(`GET ${p} → 200`, r.status === 200, r.status);
   ok(`  has <h1> and <main id="main">`, /<h1[\s>]/.test(html) && html.includes('id="main"'));
@@ -39,7 +39,7 @@ for (const p of ['/', '/services', '/services?city=Pune', '/compare', '/calculat
 
 const email = `smoke${Date.now()}@example.com`;
 const origin = { Origin: BASE }; // what a browser on this site sends
-{ const r = await post('/api/bookings', { name: 'Smoke Test', phone: '98765 43210', email, service: 'Solar AMC', city: 'Pune', date: inTwoDays }, origin);
+{ const r = await post('/api/bookings', { name: 'Smoke Test', phone: '98765 43210', email, service: 'Solar AMC', address: '12 MG Road 411001', city: 'Pune', date: inTwoDays }, origin);
   const j = await r.json().catch(() => ({})); ok('booking without an account is refused (401)', r.status === 401 && !j.ref, `${r.status} ${JSON.stringify(j)}`); }
 if (process.env.SMOKE_EMAIL && process.env.SMOKE_PASSWORD) {
 const login = await post('/api/auth/login', { email: process.env.SMOKE_EMAIL, password: process.env.SMOKE_PASSWORD }, origin);
@@ -47,16 +47,16 @@ const cookie = (login.headers.get('set-cookie') || '').split(';')[0];
 ok('login with the smoke account', login.status === 200 && !!cookie, login.status);
 const member = { ...origin, Cookie: cookie };
 let ref;
-{ const r = await post('/api/bookings', { name: 'Smoke Test', phone: '98765 43210', email, service: 'Solar AMC', city: 'Pune', date: inTwoDays }, member);
+{ const r = await post('/api/bookings', { name: 'Smoke Test', phone: '98765 43210', email, service: 'Solar AMC', address: '12 MG Road 411001', city: 'Pune', date: inTwoDays }, member);
   const j = await r.json(); ref = j.ref; ok('booking from the site is accepted (CSRF check passes)', r.status === 201 && /^VF-[A-Z0-9]{8}$/.test(ref || ''), JSON.stringify(j)); }
-{ const r = await post('/api/bookings', { name: 'Smoke Test', phone: '98765 43210', email, service: "Men's haircut", city: 'Mumbai', date: inTwoDays }, member);
+{ const r = await post('/api/bookings', { name: 'Smoke Test', phone: '98765 43210', email, service: "Men's haircut", address: '12 MG Road 411001', city: 'Mumbai', date: inTwoDays }, member);
   ok('booking for a non-solar home service is accepted', r.status === 201, r.status); }
 { const r = await post('/api/bookings', { name: 'x', phone: '1', email: 'bad', service: 'Teleport repair', city: 'nowhere', date: '2020-01-01' }, member);
   const j = await r.json(); ok('validation errors come back per field (incl. a service not in the catalog)', r.status === 400 && Object.keys(j.fields || {}).length >= 4 && 'service' in j.fields, JSON.stringify(j)); }
 { const r = await post('/api/bookings/lookup', { items: [{ ref, email }] }, origin); const j = await r.json();
   ok('my bookings: lookup with ref + email, no phone leaked', j.bookings?.length === 1 && !('phone' in j.bookings[0]), JSON.stringify(j)); }
 } else console.log('- real bookings skipped: set SMOKE_EMAIL and SMOKE_PASSWORD to test them');
-{ const r = await post('/api/electricians', { name: 'Smoke Pro', phone: '9876543210', email, city: 'Delhi NCR', skills: 'wiring', experience: 4 }, origin); ok('electrician application', r.status === 201, r.status); }
+{ const r = await req('/api/jobs'); ok('jobs need a professional account (401)', r.status === 401, r.status); }
 { const r = await post('/api/contact', { name: 'Evil', phone: '9876543210', message: 'Hello there' }, { Origin: 'https://evil.example' }); ok('cross-site POST rejected (403)', r.status === 403, r.status); }
 { const r = await post('/api/events', { events: [{ name: 'pageview', path: '/', sid: 'smoke12345', props: { source: 'smoke' } }] }, origin); ok('analytics events (204)', r.status === 204, r.status); }
 { const r = await post('/api/events', { events: [

@@ -4,8 +4,9 @@ import { Ban, X } from 'lucide-react';
 import { F, PasswordField } from '@/components/forms/Field';
 import { Loading, Sk } from '@/components/ui/Skeleton';
 import { post } from '@/lib/auth';
+import { Rating } from '@/components/ui/Stars';
 import { when } from '@/lib/bookings';
-import { Banned, BookingRow, mobile, stamp } from './parts';
+import { ApplicationDetails, Banned, BookingRow, ComplaintRow, Listing, mobile, stamp } from './parts';
 
 /** POST that a form waits for: { busy, errs, msg, send }. */
 function useSend(path, onDone) {
@@ -43,7 +44,7 @@ function BanBox({ user, onDone }) {
   if (user.bannedAt) return (<section className="adm-danger"><h3>Banned since {stamp(user.bannedAt)}</h3><p className="hint mb-4">Reason: {user.banReason}</p>
     <form onSubmit={send}><button className="btn btn-ghost btn-sm" disabled={busy}>{busy ? 'Saving…' : 'Remove the ban'}</button>{msg && <p role="alert" className="msg bad">{msg}</p>}</form></section>);
   return (<section className="adm-danger"><h3>Ban permanently</h3>
-    <p className="hint mb-4">{user.name} is logged out everywhere at once and cannot log in again, or sign up again with the same email, mobile{user.role === 'pro' ? ' or Aadhaar number' : ''}. Bookings already made stay in the list.</p>
+    <p className="hint mb-4">{user.name} is logged out everywhere at once and cannot log in again, or sign up again with the same email, mobile{user.role === 'pro' ? ' or Aadhaar number' : ''}. {user.role === 'pro' ? 'Jobs accepted but not started go to other professionals.' : 'Open bookings are cancelled.'}</p>
     {ask ? <form onSubmit={send}><F l="Reason" id="ban-reason" n="reason" maxLength={300} autoComplete="off" autoFocus error={errs.reason} hint="Only admins see this." />
       <div className="flex flex-wrap gap-3"><button className="btn btn-sm adm-ban" disabled={busy}><Ban size={16} aria-hidden="true" /> {busy ? 'Banning…' : `Ban ${user.name.split(' ')[0]}`}</button><button type="button" className="btn btn-ghost btn-sm" onClick={() => setAsk(false)}>Cancel</button></div>
       {msg && <p role="alert" className="msg bad">{msg}</p>}</form>
@@ -82,7 +83,10 @@ export default function UserSheet({ id, onClose, onChanged }) {
           <dt>Joined</dt><dd>{stamp(u.createdAt)}</dd><dt>Last login</dt><dd>{stamp(u.lastLoginAt)}</dd><dt>Logged in on</dt><dd>{u.sessions} device{u.sessions === 1 ? '' : 's'}</dd></dl>
         {data.identity && <Identity key={u.id} id={u.id} identity={data.identity} />}
         {(u.role === 'pro' || data.applications.length > 0) && <section><h3>Application</h3>
-          {data.applications.length ? <ul className="adm-list">{data.applications.map((a) => <li key={a.id} className="adm-row"><span className="font-medium text-white">{a.skills}</span><span className="tag">{a.city}</span><span className="adm-sub"><span>{a.experience} years</span>{a.license && <span>Licence {a.license}</span>}<span>Sent {when(a.createdAt)}</span></span></li>)}</ul> : <p className="hint">Has not sent the application form yet.</p>}</section>}
+          {data.applications.length ? <ul className="adm-list">{data.applications.map((a) => <li key={a.id} className="adm-row"><span className="text-[14px] text-tx2">Sent {when(a.createdAt)}</span><Listing status={a.status} /><ApplicationDetails a={a} /></li>)}</ul> : <p className="hint">Has not sent the application form yet.</p>}</section>}
+        {u.role === 'pro' && <section><h3>Jobs ({data.jobs.length})</h3><p className="hint mb-1">{data.rating.stars ? <>Rating <Rating stars={data.rating.stars} n={data.rating.n} /></> : 'No ratings yet.'}</p>
+          {data.jobs.length > 0 && <ul className="adm-list">{data.jobs.map((b) => <BookingRow key={b.id} b={b} />)}</ul>}</section>}
+        {data.complaints.length > 0 && <section><h3>Complaints ({data.complaints.length})</h3><ul className="adm-list">{data.complaints.map((c) => <ComplaintRow key={c.id} c={c} />)}</ul></section>}
         <section><h3>Bookings ({data.bookings.length})</h3>
           {data.bookings.length ? <ul className="adm-list">{data.bookings.map((b) => <BookingRow key={b.id} b={b} />)}</ul> : <p className="hint">No bookings.</p>}</section>
         <BanBox key={`${u.id}${u.bannedAt}`} user={u} onDone={() => { load(); onChanged(); }} />

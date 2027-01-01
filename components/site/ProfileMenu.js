@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { LogOut, UserRound } from 'lucide-react';
+import { BriefcaseBusiness, LogOut, UserRound } from 'lucide-react';
 import { logout } from '@/lib/auth';
 import './profile-menu.css';
 
@@ -51,6 +51,9 @@ export default function ProfileMenu({ user }) {
         <Link href="/account" className="pm-item" onClick={() => setOpen(false)} data-track="nav_click" data-track-label="profile">
           <UserRound size={18} aria-hidden="true"/> Profile
         </Link>
+        {user.role === 'pro' && <Link href="/work" className="pm-item" onClick={() => setOpen(false)} data-track="nav_click" data-track-label="my_jobs">
+          <BriefcaseBusiness size={18} aria-hidden="true"/> My jobs
+        </Link>}
         <button type="button" className="pm-item" onClick={signOut} disabled={leaving} data-track="nav_click" data-track-label="logout">
           <LogOut size={18} aria-hidden="true"/> {leaving ? 'Logging out…' : 'Log out'}
         </button>

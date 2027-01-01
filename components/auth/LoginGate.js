@@ -8,11 +8,11 @@ import { X } from 'lucide-react';
 import LoginPanel from './LoginPanel';
 import { getSession, onLoginAsked, refreshSession, useSession } from '@/lib/auth';
 
-/** The path of a link to the customer booking form, or null (the professionals' application is open to all). */
+/** The path of a link to the booking form, or null. */
 function bookingPath(a) {
   if (a.target && a.target !== '_self') return null;
   const u = new URL(a.href, location.href);
-  if (u.origin !== location.origin || u.pathname !== '/book' || u.searchParams.get('role') === 'electrician') return null;
+  if (u.origin !== location.origin || u.pathname !== '/book') return null;
   return u.pathname + u.search + u.hash;
 }
 

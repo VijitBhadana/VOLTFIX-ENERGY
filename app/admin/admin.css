@@ -1,9 +1,11 @@
 /* The admin panel (app/admin/AdminPanel.js). Colours and buttons are the site's own (globals.css). */
 .adm-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:640px){.adm-stats{gap:20px}}@media(min-width:1024px){.adm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:640px){.adm-stats{gap:20px}}@media(min-width:1024px){.adm-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:639.98px){.adm-stats>:nth-child(5){grid-column:1/-1}}
 .adm-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
 .adm-search{flex:1 1 280px;color:var(--tx2)}.adm-search input::-webkit-search-cancel-button{filter:invert(.7)}
-.adm-filter{display:flex;gap:8px}
+.adm-filter{display:flex;flex-wrap:wrap;gap:8px}
+details.adm-sub{display:block}details.adm-sub summary{padding:4px 0;cursor:pointer}details.adm-sub p{color:var(--tx)}
 /* one person, booking or event: its name, a tag at the right, then lines of small print */
 .adm-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
 .adm-list>.adm-row:first-child{border-top:0}

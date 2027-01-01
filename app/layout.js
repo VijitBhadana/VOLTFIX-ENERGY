@@ -42,7 +42,7 @@ const jsonLd = {
 const footerCols = [
   ['Services', [...categories.filter((c) => c.featured && c.slug !== SOLAR_SLUG).map((c) => [c.name, `/services#${c.slug}`]), ['All services', '/services']]],
   ['Solar', [['Compare installers', '/compare'], ['Subsidy calculator', '/calculator'], ['Book a solar service', `/book?category=${SOLAR_SLUG}`]]],
-  ['Company', [['How it works', '/#how-it-works'], ['About us', '/#about'], ['Join as a professional', '/book?role=electrician'], ['My account', '/account'], ['My bookings', '/dashboard'], ['Privacy policy', '/privacy']]],
+  ['Company', [['How it works', '/#how-it-works'], ['About us', '/#about'], ['Join as a professional', '/work'], ['My account', '/account'], ['My bookings', '/dashboard'], ['Privacy policy', '/privacy']]],
 ];
 
 export default function RootLayout({ children }) {
